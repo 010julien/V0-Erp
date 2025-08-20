@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unité - V0erp</title>
+    <link rel="stylesheet" href="../../Styles/style.css" />
+    <link rel="stylesheet" href="../../Styles/Tableau de bord.css" />
+    <link rel="stylesheet" href="../../Styles/Table-unite.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section>
+      <aside class="sidebar d-flex flex-column overflow-auto p-3">
+        <h4 class="mb-4"><i class="bi bi-building"></i> ERP System</h4>
+        <ul class="nav flex-column">
+          <li>
+            <a
+              href="../Tableau de bord/Tableau de bord.html"
+              class="nav-link active"
+              ><i class="bi bi-house-door"></i> Tableau de Bord</a
+            >
+          </li>
+          <li>
+            <a href="../Site/Site.html" class="nav-link"
+              ><i class="bi bi-globe"></i> Sites</a
+            >
+          </li>
+          <li>
+            <a href="../Boutique/Boutique.html" class="nav-link"
+              ><i class="bi bi-shop"></i> Boutiques</a
+            >
+          </li>
+          <li>
+            <a href="../Magazins/Magazins.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-people"></i> Fournisseurs</a
+            >
+          </li>
+          <li>
+            <a href="../Rapports/Rapports.html" class="nav-link"
+              ><i class="bi bi-file-earmark-text"></i> Rapports</a
+            >
+          </li>
+          <li>
+            <a href="../Stastistiques/Stastistiques.html" class="nav-link"
+              ><i class="bi bi-bar-chart"></i> Statistiques</a
+            >
+          </li>
+          <li>
+            <a href="../Paramètre/Paramètre.html" class="nav-link"
+              ><i class="bi bi-gear"></i> Paramètres</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="container my-4">
+          <h2 class="mb-4">Gestion des Tables/Unités</h2>
+          <p class="text-muted">Gérez vos tables de vente et unités mobiles</p>
+
+          <!-- Statistiques générales -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Valeur Stock Total</p>
+                <div class="stat-value text-primary">1,050,000 FC</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Ventes du Jour</p>
+                <div class="stat-value text-success">192,000 FC</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Besoins en Attente</p>
+                <div class="stat-value text-warning">6</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Inventaires à Faire</p>
+                <div class="stat-value text-purple">2</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cartes Tables -->
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card card-custom">
+                <div class="card-body">
+                  <h5 class="card-title">Table 1</h5>
+                  <p class="text-muted">
+                    Site Principal • Gérant: Sophie Blanc
+                  </p>
+                  <p>
+                    <strong>Valeur stock:</strong>
+                    <span class="text-primary">450 000 FC</span>
+                  </p>
+                  <p>
+                    <strong>Ventes du jour:</strong>
+                    <span class="text-success">85 000 FC</span>
+                  </p>
+                  <p><strong>Besoins en attente:</strong> 3</p>
+                  <p><strong>Dernier inventaire:</strong> 2024-01-15</p>
+                  <button
+                    class="btn btn-dark w-100"
+                    onclick="showDetails('Table 1','Sophie Blanc','450 000 FC','85 000 FC',3,'2024-01-15')"
+                  >
+                    Gérer la table
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-custom">
+                <div class="card-body">
+                  <h5 class="card-title">Table 2</h5>
+                  <p class="text-muted">Site Principal • Gérant: Paul Noir</p>
+                  <p>
+                    <strong>Valeur stock:</strong>
+                    <span class="text-primary">320 000 FC</span>
+                  </p>
+                  <p>
+                    <strong>Ventes du jour:</strong>
+                    <span class="text-success">62 000 FC</span>
+                  </p>
+                  <p><strong>Besoins en attente:</strong> 1</p>
+                  <p><strong>Dernier inventaire:</strong> 2024-01-18</p>
+                  <button
+                    class="btn btn-dark w-100"
+                    onclick="showDetails('Table 2','Paul Noir','320 000 FC','62 000 FC',1,'2024-01-18')"
+                  >
+                    Gérer la table
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-custom">
+                <div class="card-body">
+                  <h5 class="card-title">Unité Mobile A</h5>
+                  <p class="text-muted">Site Secondaire • Gérant: Alice Vert</p>
+                  <p>
+                    <strong>Valeur stock:</strong>
+                    <span class="text-primary">280 000 FC</span>
+                  </p>
+                  <p>
+                    <strong>Ventes du jour:</strong>
+                    <span class="text-success">45 000 FC</span>
+                  </p>
+                  <p><strong>Besoins en attente:</strong> 2</p>
+                  <p><strong>Dernier inventaire:</strong> 2024-01-20</p>
+                  <button
+                    class="btn btn-dark w-100"
+                    onclick="showDetails('Unité Mobile A','Alice Vert','280 000 FC','45 000 FC',2,'2024-01-20')"
+                  >
+                    Gérer la table
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Détails -->
+          <div class="details-section card mt-5 p-4" id="detailsSection">
+            <h4 id="detailTitle"></h4>
+            <p><strong>Gérant :</strong> <span id="detailGerant"></span></p>
+            <p>
+              <strong>Valeur Stock :</strong> <span id="detailStock"></span>
+            </p>
+            <p>
+              <strong>Ventes du Jour :</strong> <span id="detailVentes"></span>
+            </p>
+            <p>
+              <strong>Besoins en Attente :</strong>
+              <span id="detailBesoins"></span>
+            </p>
+            <p>
+              <strong>Dernier inventaire :</strong>
+              <span id="detailInventaire"></span>
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <script src="../../Scripts/Table-unite.js"></script>
+      <!-- Bootstrap JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </section>
+  </body>
+</html>

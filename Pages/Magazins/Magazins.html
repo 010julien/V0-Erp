@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Magasins - V0erp</title>
+    <link rel="stylesheet" href="../../Styles/style.css" />
+    <link rel="stylesheet" href="../../Styles/Tableau de bord.css" />
+    <link rel="stylesheet" href="../../Styles/Magazins.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section>
+      <aside class="sidebar d-flex flex-column overflow-auto p-3">
+        <h4 class="mb-4"><i class="bi bi-building"></i> ERP System</h4>
+        <ul class="nav flex-column">
+          <li>
+            <a
+              href="../Tableau de bord/Tableau de bord.html"
+              class="nav-link active"
+              ><i class="bi bi-house-door"></i> Tableau de Bord</a
+            >
+          </li>
+          <li>
+            <a href="../Site/Site.html" class="nav-link"
+              ><i class="bi bi-globe"></i> Sites</a
+            >
+          </li>
+          <li>
+            <a href="../Boutique/Boutique.html" class="nav-link"
+              ><i class="bi bi-shop"></i> Boutiques</a
+            >
+          </li>
+          <li>
+            <a href="../Magazins/Magazins.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-people"></i> Fournisseurs</a
+            >
+          </li>
+          <li>
+            <a href="../Rapports/Rapports.html" class="nav-link"
+              ><i class="bi bi-file-earmark-text"></i> Rapports</a
+            >
+          </li>
+          <li>
+            <a href="../Stastistiques/Stastistiques.html" class="nav-link"
+              ><i class="bi bi-bar-chart"></i> Statistiques</a
+            >
+          </li>
+          <li>
+            <a href="../Paramètre/Paramètre.html" class="nav-link"
+              ><i class="bi bi-gear"></i> Paramètres</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="container">
+          <!-- Header -->
+          <h3 class="mb-2">Gestion des Magasins</h3>
+          <p class="text-muted">Gérez vos magasins, stocks et mouvements</p>
+
+          <!-- Statistiques -->
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <div
+                class="stat-card d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="mb-0">Valeur Stock Total</p>
+                  <h5>4,050,000 FC</h5>
+                </div>
+                <i class="bi bi-box-seam stat-icon text-primary"></i>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div
+                class="stat-card d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="mb-0">Commandes en Attente</p>
+                  <h5>8</h5>
+                </div>
+                <i class="bi bi-file-earmark-text stat-icon text-warning"></i>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div
+                class="stat-card d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="mb-0">Livraisons du Jour</p>
+                  <h5>23</h5>
+                </div>
+                <i class="bi bi-truck stat-icon text-success"></i>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div
+                class="stat-card d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <p class="mb-0">Produits à Reconditionner</p>
+                  <h5>15</h5>
+                </div>
+                <i class="bi bi-exclamation-triangle stat-icon text-danger"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Liste des magasins -->
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-custom p-3 mb-3">
+                <h6>
+                  <i class="bi bi-shop"></i> Magasin Central
+                  <span class="badge bg-dark float-end">Actif</span>
+                </h6>
+                <p class="text-muted">Site Principal · Gérant: Pierre Durand</p>
+                <p>
+                  Valeur stock:
+                  <strong class="text-primary">2 500 000 FC</strong>
+                </p>
+                <p>Commandes en attente: 5</p>
+                <p>Livraisons du jour: 12</p>
+                <button
+                  class="btn btn-dark w-100 manage-btn"
+                  data-store="central"
+                >
+                  <i class="bi bi-gear"></i> Gérer le magasin
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-custom p-3 mb-3">
+                <h6>
+                  <i class="bi bi-shop"></i> Magasin Secondaire
+                  <span class="badge bg-dark float-end">Actif</span>
+                </h6>
+                <p class="text-muted">Site Principal · Gérant: Sophie Martin</p>
+                <p>
+                  Valeur stock:
+                  <strong class="text-primary">1 200 000 FC</strong>
+                </p>
+                <p>Commandes en attente: 2</p>
+                <p>Livraisons du jour: 8</p>
+                <button
+                  class="btn btn-dark w-100 manage-btn"
+                  data-store="secondaire"
+                >
+                  <i class="bi bi-gear"></i> Gérer le magasin
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-custom p-3 mb-3">
+                <h6>
+                  <i class="bi bi-shop"></i> Magasin Casse
+                  <span class="badge bg-danger">CASSE</span>
+                  <span class="badge bg-dark float-end">Actif</span>
+                </h6>
+                <p class="text-muted">
+                  Site Principal · Gérant: Paul Reconditionnement
+                </p>
+                <p>
+                  Valeur stock: <strong class="text-primary">350 000 FC</strong>
+                </p>
+                <p>Commandes en attente: 1</p>
+                <p>Livraisons du jour: 3</p>
+                <button
+                  class="btn btn-dark w-100 manage-btn"
+                  data-store="casse"
+                >
+                  <i class="bi bi-gear"></i> Gérer le magasin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section détails magasin -->
+          <div id="storeDetails" class="store-section card card-custom p-4">
+            <h5 id="storeTitle">
+              <i class="bi bi-info-circle"></i> Détails du magasin
+            </h5>
+            <p id="storeContent" class="text-muted">
+              Sélectionnez un magasin pour voir ses détails.
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <script src="../../Scripts/Magazins.js"></script>
+      <!-- Bootstrap JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </section>
+  </body>
+</html>

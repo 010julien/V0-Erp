@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fournisseurs - V0erp</title>
+    <link rel="stylesheet" href="../../Styles/style.css" />
+    <link rel="stylesheet" href="../../Styles/Tableau de bord.css" />
+    <link rel="stylesheet" href="../../Styles/Founiseur.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section>
+      <aside class="sidebar d-flex flex-column overflow-auto p-3">
+        <h4 class="mb-4"><i class="bi bi-building"></i> ERP System</h4>
+        <ul class="nav flex-column">
+          <li>
+            <a
+              href="../Tableau de bord/Tableau de bord.html"
+              class="nav-link active"
+              ><i class="bi bi-house-door"></i> Tableau de Bord</a
+            >
+          </li>
+          <li>
+            <a href="../Site/Site.html" class="nav-link"
+              ><i class="bi bi-globe"></i> Sites</a
+            >
+          </li>
+          <li>
+            <a href="../Boutique/Boutique.html" class="nav-link"
+              ><i class="bi bi-shop"></i> Boutiques</a
+            >
+          </li>
+          <li>
+            <a href="../Magazins/Magazins.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-people"></i> Fournisseurs</a
+            >
+          </li>
+          <li>
+            <a href="../Rapports/Rapports.html" class="nav-link"
+              ><i class="bi bi-file-earmark-text"></i> Rapports</a
+            >
+          </li>
+          <li>
+            <a href="../Stastistiques/Stastistiques.html" class="nav-link"
+              ><i class="bi bi-bar-chart"></i> Statistiques</a
+            >
+          </li>
+          <li>
+            <a href="../Paramètre/Paramètre.html" class="nav-link"
+              ><i class="bi bi-gear"></i> Paramètres</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="container my-4">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Gestion des Fournisseurs</h2>
+            <button
+              class="btn btn-dark"
+              data-bs-toggle="modal"
+              data-bs-target="#addSupplierModal"
+            >
+              <i class="bi bi-plus"></i> Nouveau Fournisseur
+            </button>
+          </div>
+          <p class="text-muted">Gérez vos fournisseurs grands et petits</p>
+
+          <!-- Statistiques -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Total Fournisseurs</p>
+                <div class="stat-value text-primary" id="totalSuppliers">4</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Grands Fournisseurs</p>
+                <div class="stat-value text-success" id="bigSuppliers">2</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Petits Fournisseurs</p>
+                <div class="stat-value text-warning" id="smallSuppliers">2</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-box">
+                <p>Crédit Total</p>
+                <div class="stat-value text-purple">4,300,000 FC</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglets -->
+          <div class="btn-group mb-3">
+            <button
+              class="btn btn-outline-dark active"
+              onclick="filterSuppliers('all')"
+            >
+              Tous les Fournisseurs
+            </button>
+            <button
+              class="btn btn-outline-dark"
+              onclick="filterSuppliers('grand')"
+            >
+              Grands Fournisseurs
+            </button>
+            <button
+              class="btn btn-outline-dark"
+              onclick="filterSuppliers('petit')"
+            >
+              Petits Fournisseurs
+            </button>
+          </div>
+
+          <!-- Fournisseurs -->
+          <div class="row g-4" id="suppliersContainer">
+            <!-- Fournisseur Grand A -->
+            <div class="col-md-6 supplier-card grand">
+              <div class="card card-custom p-3">
+                <h5>
+                  Fournisseur Grand A
+                  <span class="badge bg-dark">Grand</span>
+                  <span class="badge bg-success">Actif</span>
+                </h5>
+                <p class="text-muted">
+                  📍 Avenue des Grands Fournisseurs, Kinshasa
+                </p>
+                <p>📞 123-456-789</p>
+                <p>📧 contact@grandA.com</p>
+                <p>
+                  <strong>Crédit disponible :</strong>
+                  <span class="text-success">2 000 000 FC</span>
+                </p>
+                <p><strong>Commandes :</strong> 25</p>
+                <p><strong>Dernier achat :</strong> 2024-01-20</p>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-dark w-50">
+                    Voir Détails
+                  </button>
+                  <button class="btn btn-outline-primary w-50">
+                    Nouvelle Commande
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fournisseur Grand B -->
+            <div class="col-md-6 supplier-card grand">
+              <div class="card card-custom p-3">
+                <h5>
+                  Fournisseur Grand B
+                  <span class="badge bg-dark">Grand</span>
+                  <span class="badge bg-success">Actif</span>
+                </h5>
+                <p class="text-muted">📍 Boulevard Commercial, Kinshasa</p>
+                <p>📞 987-654-321</p>
+                <p>📧 info@grandB.com</p>
+                <p>
+                  <strong>Crédit disponible :</strong>
+                  <span class="text-success">1 500 000 FC</span>
+                </p>
+                <p><strong>Commandes :</strong> 18</p>
+                <p><strong>Dernier achat :</strong> 2024-01-19</p>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-dark w-50">
+                    Voir Détails
+                  </button>
+                  <button class="btn btn-outline-primary w-50">
+                    Nouvelle Commande
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fournisseur Petit A -->
+            <div class="col-md-6 supplier-card petit">
+              <div class="card card-custom p-3">
+                <h5>
+                  Fournisseur Petit A
+                  <span class="badge bg-warning text-dark">Petit</span>
+                  <span class="badge bg-success">Actif</span>
+                </h5>
+                <p class="text-muted">📍 Marché Central, Kinshasa</p>
+                <p>📞 222-333-444</p>
+                <p>📧 petitA@email.com</p>
+                <p>
+                  <strong>Crédit disponible :</strong>
+                  <span class="text-success">500 000 FC</span>
+                </p>
+                <p><strong>Commandes :</strong> 10</p>
+                <p><strong>Dernier achat :</strong> 2024-01-15</p>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-dark w-50">
+                    Voir Détails
+                  </button>
+                  <button class="btn btn-outline-primary w-50">
+                    Nouvelle Commande
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fournisseur Petit B -->
+            <div class="col-md-6 supplier-card petit">
+              <div class="card card-custom p-3">
+                <h5>
+                  Fournisseur Petit B
+                  <span class="badge bg-warning text-dark">Petit</span>
+                  <span class="badge bg-success">Actif</span>
+                </h5>
+                <p class="text-muted">📍 Quartier Local, Kinshasa</p>
+                <p>📞 555-666-777</p>
+                <p>📧 petitB@email.com</p>
+                <p>
+                  <strong>Crédit disponible :</strong>
+                  <span class="text-success">300 000 FC</span>
+                </p>
+                <p><strong>Commandes :</strong> 7</p>
+                <p><strong>Dernier achat :</strong> 2024-01-10</p>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-dark w-50">
+                    Voir Détails
+                  </button>
+                  <button class="btn btn-outline-primary w-50">
+                    Nouvelle Commande
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Ajout Fournisseur -->
+        <div class="modal fade" id="addSupplierModal" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Ajouter un Fournisseur</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <form id="supplierForm">
+                  <div class="mb-3">
+                    <label class="form-label">Nom du Fournisseur</label>
+                    <input type="text" class="form-control" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Adresse</label>
+                    <input type="text" class="form-control" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Téléphone</label>
+                    <input type="text" class="form-control" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Type</label>
+                    <select class="form-select" required>
+                      <option value="grand">Grand Fournisseur</option>
+                      <option value="petit">Petit Fournisseur</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Crédit Disponible</label>
+                    <input type="number" class="form-control" required />
+                  </div>
+                  <button type="submit" class="btn btn-dark w-100">
+                    Ajouter
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <script src="../../Scripts/Frouniseur.js"></script>
+      <!-- Bootstrap JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </section>
+  </body>
+</html>

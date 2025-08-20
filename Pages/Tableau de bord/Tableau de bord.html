@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tableau de bord - V0erp</title>
+    <link rel="stylesheet" href="../../Styles/style.css" />
+    <link rel="stylesheet" href="../../Styles/Tableau de bord.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section>
+      <aside class="sidebar d-flex overflow-auto flex-column p-3">
+        <h4 class="mb-4"><i class="bi bi-building"></i> ERP System</h4>
+        <ul class="nav flex-column">
+          <li>
+            <a
+              href="../Tableau de bord/Tableau de bord.html"
+              class="nav-link active"
+              ><i class="bi bi-house-door"></i> Tableau de Bord</a
+            >
+          </li>
+          <li>
+            <a href="../Site/Site.html" class="nav-link"
+              ><i class="bi bi-globe"></i> Sites</a
+            >
+          </li>
+          <li>
+            <a href="../Boutique/Boutique.html" class="nav-link"
+              ><i class="bi bi-shop"></i> Boutiques</a
+            >
+          </li>
+          <li>
+            <a href="../Magazins/Magazins.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-people"></i> Fournisseurs</a
+            >
+          </li>
+          <li>
+            <a href="../Rapports/Rapports.html" class="nav-link"
+              ><i class="bi bi-file-earmark-text"></i> Rapports</a
+            >
+          </li>
+          <li>
+            <a href="../Stastistiques/Stastistiques.html" class="nav-link"
+              ><i class="bi bi-bar-chart"></i> Statistiques</a
+            >
+          </li>
+          <li>
+            <a href="../Paramètre/Paramètre.html" class="nav-link"
+              ><i class="bi bi-gear"></i> Paramètres</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold">Tableau de Bord</h2>
+            <p class="text-muted">Vue d'ensemble de votre système ERP</p>
+          </div>
+          <div>
+            <a href="../Paramètre/Paramètre.html"
+              ><button class="btn btn-outline-secondary me-2">
+                <i class="bi bi-gear"></i> Paramètres
+              </button></a
+            >
+            <button class="btn btn-outline-dark">
+              <i class="bi bi-box-arrow-right"></i> Déconnexion
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards stats -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6>Sites Actifs</h6>
+                  <h3>2</h3>
+                </div>
+                <i class="bi bi-building card-icon text-primary"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6>Boutiques</h6>
+                  <h3>5</h3>
+                </div>
+                <i class="bi bi-shop card-icon text-success"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6>Magasins</h6>
+                  <h3>3</h3>
+                </div>
+                <i class="bi bi-box-seam card-icon text-purple"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6>Tables/Unités</h6>
+                  <h3>3</h3>
+                </div>
+                <i class="bi bi-table card-icon text-warning"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions Rapides -->
+        <div class="card shadow-sm p-3">
+          <h5 class="fw-bold">Actions Rapides</h5>
+          <p class="text-muted">Accès direct aux fonctionnalités principales</p>
+          <div class="row g-3 mt-2">
+            <div class="col-md-3">
+              <a href="../Vente/Vente.html" class="text-decoration-none">
+                <div class="card p-3 text-center shadow-sm">
+                  <i class="bi bi-cart fs-2"></i>
+                  <h6 class="mt-2 fw-bold">Nouvelle Vente</h6>
+                  <p class="text-muted small">Enregistrer une vente</p>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a href="../Magazins/Magazins.html" class="text-decoration-none">
+                <div class="card p-3 text-center shadow-sm">
+                  <i class="bi bi-box-arrow-in-down fs-2"></i>
+                  <h6 class="mt-2 fw-bold">Entrée Stock</h6>
+                  <p class="text-muted small">Ajouter du stock</p>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a href="../Rapports/Rapports.html" class="text-decoration-none">
+                <div class="card p-3 text-center shadow-sm">
+                  <i class="bi bi-graph-up-arrow fs-2"></i>
+                  <h6 class="mt-2 fw-bold">Nouveau Rapport</h6>
+                  <p class="text-muted small">Générer un rapport</p>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a href="../Site/Site.html" class="text-decoration-none">
+                <div class="card p-3 text-center shadow-sm">
+                  <i class="bi bi-building fs-2"></i>
+                  <h6 class="mt-2 fw-bold">Gérer Sites</h6>
+                  <p class="text-muted small">Administrer les sites</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gestion des Sites -->
+        <div class="row g-4 mt-4">
+          <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <div>
+                  <h5 class="fw-bold">Gestion des Sites</h5>
+                  <p class="text-muted small">Vue d'ensemble de vos sites</p>
+                </div>
+
+                <a href="../Site/Site.html">
+                  <button class="btn btn-dark btn-sm">
+                    <i class="bi bi-plus-lg"></i> Gérer Sites
+                  </button>
+                </a>
+              </div>
+
+              <!-- Site Principal -->
+              <div class="card mb-3 border rounded p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="fw-bold">Site Principal</h6>
+                    <p class="mb-1"><i class="bi bi-shop"></i> 3 Boutiques</p>
+                    <p class="mb-1">
+                      <i class="bi bi-box-seam"></i> 2 Magasins
+                    </p>
+                    <p class="mb-0"><i class="bi bi-table"></i> 2 Tables</p>
+                  </div>
+                  <span class="badge bg-dark">Actif</span>
+                </div>
+              </div>
+
+              <!-- Site Secondaire -->
+              <div class="card border rounded p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="fw-bold">Site Secondaire</h6>
+                    <p class="mb-1"><i class="bi bi-shop"></i> 2 Boutiques</p>
+                    <p class="mb-1"><i class="bi bi-box-seam"></i> 1 Magasin</p>
+                    <p class="mb-0"><i class="bi bi-table"></i> 1 Table</p>
+                  </div>
+                  <span class="badge bg-dark">Actif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alertes & Notifications -->
+          <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+              <h5 class="fw-bold">Alertes & Notifications</h5>
+              <p class="text-muted small">Surveillez les points d'attention</p>
+
+              <!-- Alerte Stock faible -->
+              <div
+                class="alert d-flex align-items-center mb-3"
+                style="background-color: #f8d7da"
+              >
+                <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>
+                <div>
+                  <strong>Stock faible</strong><br />
+                  <span class="small">23 produits en rupture de stock</span>
+                </div>
+              </div>
+
+              <!-- Ventes en hausse -->
+              <div
+                class="alert d-flex align-items-center mb-3"
+                style="background-color: #e7f1ff"
+              >
+                <i class="bi bi-graph-up-arrow text-primary me-2"></i>
+                <div>
+                  <strong>Ventes en hausse</strong><br />
+                  <span class="small">+15% par rapport au mois dernier</span>
+                </div>
+              </div>
+
+              <!-- Nouveau site -->
+              <div
+                class="alert d-flex align-items-center"
+                style="background-color: #f0f8ff"
+              >
+                <i class="bi bi-building text-info me-2"></i>
+                <div>
+                  <strong>Nouveau site</strong><br />
+                  <span class="small">Site Secondaire opérationnel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bootstrap JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </section>
+  </body>
+</html>

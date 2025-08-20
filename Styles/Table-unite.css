@@ -1,0 +1,23 @@
+.card-custom {
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.card-custom:hover {
+  transform: scale(1.02);
+}
+.stat-box {
+  border-radius: 15px;
+  background: #fff;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.details-section {
+  display: none;
+  margin-top: 30px;
+}

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sites - V0erp</title>
+    <link rel="stylesheet" href="../../Styles/style.css" />
+    <link rel="stylesheet" href="../../Styles/Tableau de bord.css" />
+    <link rel="stylesheet" href="../../Styles/Site.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section>
+      <aside class="sidebar d-flex flex-column overflow-auto p-3">
+        <h4 class="mb-4"><i class="bi bi-building"></i> ERP System</h4>
+        <ul class="nav flex-column">
+          <li>
+            <a
+              href="../Tableau de bord/Tableau de bord.html"
+              class="nav-link active"
+              ><i class="bi bi-house-door"></i> Tableau de Bord</a
+            >
+          </li>
+          <li>
+            <a href="../Site/Site.html" class="nav-link"
+              ><i class="bi bi-globe"></i> Sites</a
+            >
+          </li>
+          <li>
+            <a href="../Boutique/Boutique.html" class="nav-link"
+              ><i class="bi bi-shop"></i> Boutiques</a
+            >
+          </li>
+          <li>
+            <a href="../Magazins/Magazins.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-box-seam"></i> Magasins</a
+            >
+          </li>
+          <li>
+            <a href="../Tableaux/unité.html" class="nav-link"
+              ><i class="bi bi-table"></i> Tables/Unités</a
+            >
+          </li>
+          <li>
+            <a href="../Vente/Vente.html" class="nav-link"
+              ><i class="bi bi-cart"></i> Ventes</a
+            >
+          </li>
+          <li>
+            <a href="../Founiseur/Founiseur.html" class="nav-link"
+              ><i class="bi bi-people"></i> Fournisseurs</a
+            >
+          </li>
+          <li>
+            <a href="../Rapports/Rapports.html" class="nav-link"
+              ><i class="bi bi-file-earmark-text"></i> Rapports</a
+            >
+          </li>
+          <li>
+            <a href="../Stastistiques/Stastistiques.html" class="nav-link"
+              ><i class="bi bi-bar-chart"></i> Statistiques</a
+            >
+          </li>
+          <li>
+            <a href="../Paramètre/Paramètre.html" class="nav-link"
+              ><i class="bi bi-gear"></i> Paramètres</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="container py-5">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 class="fw-bold">Gestion des Sites</h2>
+              <p class="text-muted">
+                Créez et gérez vos sites et leurs composants
+              </p>
+            </div>
+            <button
+              class="btn btn-dark"
+              data-bs-toggle="modal"
+              data-bs-target="#newSiteModal"
+            >
+              + Nouveau Site
+            </button>
+          </div>
+
+          <!-- Carte du site -->
+          <div class="card site-card mb-4 p-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 class="fw-bold mb-1">
+                  <i class="bi bi-building"></i> Site Principal
+                </h5>
+                <p class="text-muted mb-1">
+                  <i class="bi bi-geo-alt"></i> 123 Rue Principale, Kinshasa
+                </p>
+                <p class="small text-muted">
+                  Site principal avec toutes les activités
+                </p>
+              </div>
+              <span class="status-badge status-actif">Actif</span>
+            </div>
+
+            <div class="d-flex justify-content-start gap-4 mt-3">
+              <div class="text-center">
+                <i class="bi bi-shop text-success fs-4"></i>
+                <p class="mb-0 fw-bold">2</p>
+                <small>Boutiques</small>
+              </div>
+              <div class="text-center">
+                <i class="bi bi-box-seam text-primary fs-4"></i>
+                <p class="mb-0 fw-bold">1</p>
+                <small>Magasins</small>
+              </div>
+              <div class="text-center">
+                <i class="bi bi-table text-warning fs-4"></i>
+                <p class="mb-0 fw-bold">2</p>
+                <small>Tables</small>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <button
+                class="btn btn-outline-dark"
+                data-bs-toggle="modal"
+                data-bs-target="#manageSiteModal"
+              >
+                <i class="bi bi-eye"></i> Gérer
+              </button>
+              <div class="action-icons">
+                <button>
+                  <i class="bi bi-pencil-square text-primary fs-5"></i>
+                </button>
+                <button><i class="bi bi-trash text-danger fs-5"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Nouveau Site -->
+        <div
+          class="modal fade"
+          id="newSiteModal"
+          tabindex="-1"
+          aria-labelledby="newSiteModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title fw-bold">Créer un Nouveau Site</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Fermer"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <form>
+                  <div class="mb-3">
+                    <label class="form-label">Nom du site</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Ex: Site Principal"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Adresse</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Ex: 123 Rue Principale, Kinshasa"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea
+                      class="form-control"
+                      rows="3"
+                      placeholder="Ajoutez une description..."
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-dark w-100">
+                    Créer
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Gérer Site -->
+        <div
+          class="modal fade"
+          id="manageSiteModal"
+          tabindex="-1"
+          aria-labelledby="manageSiteModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+              <!-- <div class="modal-header">
+                <h5 class="modal-title fw-bold">Gérer le Site Principal</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Fermer"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <div class="row text-center">
+                  <div class="col-md-4">
+                    <div class="card p-3">
+                      <i class="bi bi-shop fs-2 text-success"></i>
+                      <h6 class="mt-2">Boutiques</h6>
+                      <button class="btn btn-sm btn-outline-dark mt-2">
+                        Voir
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="card p-3">
+                      <i class="bi bi-box-seam fs-2 text-primary"></i>
+                      <h6 class="mt-2">Magasins</h6>
+                      <button class="btn btn-sm btn-outline-dark mt-2">
+                        Voir
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="card p-3">
+                      <i class="bi bi-table fs-2 text-warning"></i>
+                      <h6 class="mt-2">Tables</h6>
+                      <button class="btn btn-sm btn-outline-dark mt-2">
+                        Voir
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+              <div class="container py-4">
+                <h4 class="fw-bold mb-1">
+                  <i class="bi bi-building"></i> Gestion du site: Site Principal
+                </h4>
+                <p class="text-muted">
+                  Gérez les boutiques, magasins et tables de ce site
+                </p>
+
+                <!-- Onglets -->
+                <ul class="nav nav-tabs" id="siteTabs" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link active"
+                      id="boutiques-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#boutiques"
+                      type="button"
+                      role="tab"
+                    >
+                      Boutiques (3)
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="magasins-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#magasins"
+                      type="button"
+                      role="tab"
+                    >
+                      Magasins (1)
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="tables-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#tables"
+                      type="button"
+                      role="tab"
+                    >
+                      Tables (2)
+                    </button>
+                  </li>
+                </ul>
+
+                <!-- Contenu des onglets -->
+                <div class="tab-content" id="siteTabsContent">
+                  <!-- Onglet Boutiques -->
+                  <div
+                    class="tab-pane fade show active"
+                    id="boutiques"
+                    role="tabpanel"
+                  >
+                    <!-- Formulaire ajout boutique -->
+                    <div class="form-section">
+                      <h6 class="fw-bold mb-3">
+                        <i class="bi bi-plus"></i> Ajouter Boutique
+                      </h6>
+                      <form id="addBoutiqueForm" class="row g-3">
+                        <div class="col-md-6">
+                          <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Nom du boutique"
+                            required
+                            id="boutiqueName"
+                          />
+                        </div>
+                        <div class="col-md-6">
+                          <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Nom du gérant"
+                            required
+                            id="boutiqueManager"
+                          />
+                        </div>
+                        <div class="col-12">
+                          <textarea
+                            class="form-control"
+                            rows="2"
+                            placeholder="Description..."
+                            id="boutiqueDescription"
+                          ></textarea>
+                        </div>
+                        <div class="col-12 text-end">
+                          <button type="submit" class="btn btn-dark">
+                            <i class="bi bi-plus"></i> Ajouter
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+
+                    <!-- Liste des boutiques -->
+                    <div id="boutiqueList" class="row">
+                      <div class="col-md-6">
+                        <div class="item-card">
+                          <h6>
+                            <i class="bi bi-shop text-primary"></i> Boutique A
+                          </h6>
+                          <p class="mb-1 text-muted">
+                            Vente de produits alimentaires
+                          </p>
+                          <div class="actions">
+                            <i class="bi bi-pencil-square text-primary"></i>
+                            <i class="bi bi-trash text-danger"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="item-card">
+                          <h6>
+                            <i class="bi bi-shop text-primary"></i> Boutique B
+                          </h6>
+                          <p class="mb-1 text-muted">
+                            Vente de produits électroniques
+                          </p>
+                          <div class="actions">
+                            <i class="bi bi-pencil-square text-primary"></i>
+                            <i class="bi bi-trash text-danger"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Onglet Magasins -->
+                  <div class="tab-pane fade" id="magasins" role="tabpanel">
+                    <div class="form-section">
+                      <h6 class="fw-bold">
+                        <i class="bi bi-plus"></i> Ajouter Magasin
+                      </h6>
+                      <input
+                        type="text"
+                        class="form-control mb-2"
+                        placeholder="Nom du magasin"
+                      />
+                      <textarea
+                        class="form-control mb-2"
+                        rows="2"
+                        placeholder="Description..."
+                      ></textarea>
+                      <button class="btn btn-dark w-100">Ajouter</button>
+                    </div>
+                    <div class="item-card">
+                      <h6>
+                        <i class="bi bi-box-seam text-success"></i> Magasin
+                        Central
+                      </h6>
+                      <p class="mb-1 text-muted">Stock principal du site</p>
+                      <div class="actions">
+                        <i class="bi bi-pencil-square text-primary"></i>
+                        <i class="bi bi-trash text-danger"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Onglet Tables -->
+                  <div class="tab-pane fade" id="tables" role="tabpanel">
+                    <div class="form-section">
+                      <h6 class="fw-bold">
+                        <i class="bi bi-plus"></i> Ajouter Table
+                      </h6>
+                      <input
+                        type="text"
+                        class="form-control mb-2"
+                        placeholder="Nom de la table"
+                      />
+                      <button class="btn btn-dark w-100">Ajouter</button>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="item-card">
+                          <h6>
+                            <i class="bi bi-table text-warning"></i> Table 1
+                          </h6>
+                          <p class="mb-1 text-muted">Table réservée VIP</p>
+                          <div class="actions">
+                            <i class="bi bi-pencil-square text-primary"></i>
+                            <i class="bi bi-trash text-danger"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="item-card">
+                          <h6>
+                            <i class="bi bi-table text-warning"></i> Table 2
+                          </h6>
+                          <p class="mb-1 text-muted">Table régulière</p>
+                          <div class="actions">
+                            <i class="bi bi-pencil-square text-primary"></i>
+                            <i class="bi bi-trash text-danger"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Gérer Site -->
+      </main>
+      <script src="./Scripts/site.js"></script>
+      <!-- Bootstrap JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </section>
+  </body>
+</html>
