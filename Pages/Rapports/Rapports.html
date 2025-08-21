@@ -5,6 +5,7 @@
     <title>Rapports - V0erp</title>
     <link rel="stylesheet" href="../../Styles/style.css" />
     <link rel="stylesheet" href="../../Styles/Tableau de bord.css" />
+    <link rel="stylesheet" href="../../Styles/Rapports.css" />
     <!-- Bootstrap CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
@@ -115,8 +116,271 @@
       </aside>
 
       <!-- Main Content -->
-      <main class="content"></main>
+      <main class="content">
+        <div class="container py-4">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div>
+              <h1 class="page-title mb-1">Rapports & Exports</h1>
+              <div class="subtext">
+                Générez et exportez vos rapports d'activité
+              </div>
+            </div>
+            <button
+              class="btn btn-dark btn-lg"
+              data-bs-toggle="modal"
+              data-bs-target="#newReportModal"
+            >
+              <i class="bi bi-file-earmark-plus me-2"></i>Nouveau Rapport
+            </button>
+          </div>
 
+          <!-- KPIs -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-3">
+              <div
+                class="kpi h-100 d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <div class="label">Rapports Générés</div>
+                  <div id="kpi-generated" class="value">0</div>
+                </div>
+                <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <div
+                class="kpi h-100 d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <div class="label">Exports ce Mois</div>
+                  <div id="kpi-exports" class="value">0</div>
+                </div>
+                <i class="bi bi-download fs-1 text-success"></i>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <div
+                class="kpi h-100 d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <div class="label">Impressions</div>
+                  <div id="kpi-prints" class="value">0</div>
+                </div>
+                <i class="bi bi-printer fs-1 text-purple"></i>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <div
+                class="kpi h-100 d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <div class="label">Rapports Programmés</div>
+                  <div id="kpi-scheduled" class="value">0</div>
+                </div>
+                <i class="bi bi-calendar2-week fs-1 text-warning"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtres -->
+          <div class="toolbar p-3 mb-3">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-funnel"></i>
+              <span class="filter-title">Filtres</span>
+            </div>
+            <div class="row g-3 align-items-end">
+              <div class="col-12 col-md-3">
+                <label class="form-label">Période</label>
+                <select id="filter-period" class="form-select">
+                  <option value="today">Aujourd'hui</option>
+                  <option value="yesterday">Hier</option>
+                  <option value="week">Cette semaine</option>
+                  <option value="month">Ce mois</option>
+                  <option value="quarter">Ce trimestre</option>
+                  <option value="year">Cette année</option>
+                  <option value="custom">Personnalisée</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-3">
+                <label class="form-label">Site</label>
+                <select id="filter-site" class="form-select">
+                  <option value="all">Tous les sites</option>
+                  <option value="Site Principal">Site Principal</option>
+                  <option value="Boutique A">Boutique A</option>
+                  <option value="Boutique B">Boutique B</option>
+                  <option value="Table 1">Table 1</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label">Date de début</label>
+                <input type="date" id="filter-start" class="form-control" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label">Date de fin</label>
+                <input type="date" id="filter-end" class="form-control" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="pill-nav btn-group mb-3" role="group">
+            <button class="btn btn-outline-dark active" data-type="all">
+              Tous les Rapports
+            </button>
+            <button class="btn btn-outline-dark" data-type="inventaire">
+              Inventaires
+            </button>
+            <button class="btn btn-outline-dark" data-type="ventes">
+              Ventes
+            </button>
+            <button class="btn btn-outline-dark" data-type="financiers">
+              Financiers
+            </button>
+            <button class="btn btn-outline-dark" data-type="stock">
+              Stock
+            </button>
+          </div>
+
+          <!-- Liste des rapports -->
+          <div id="reportsList" class="mb-5"></div>
+        </div>
+
+        <!-- MODAL NOUVEAU RAPPORT -->
+        <div
+          class="modal fade"
+          id="newReportModal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">
+                  <i class="bi bi-file-earmark-plus me-2"></i>Nouveau Rapport
+                </h5>
+                <button
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <form id="newReportForm" class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Type de rapport</label>
+                    <select name="type" class="form-select" required>
+                      <option value="inventaire">Inventaire</option>
+                      <option value="ventes">Ventes</option>
+                      <option value="financiers">Financiers</option>
+                      <option value="stock">Stock</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Site</label>
+                    <select name="site" class="form-select" required>
+                      <option>Site Principal</option>
+                      <option>Boutique A</option>
+                      <option>Boutique B</option>
+                      <option>Table 1</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Période</label>
+                    <select name="period" class="form-select" required>
+                      <option value="today">Aujourd'hui</option>
+                      <option value="yesterday">Hier</option>
+                      <option value="week">Cette semaine</option>
+                      <option value="month">Ce mois</option>
+                      <option value="quarter">Ce trimestre</option>
+                      <option value="year">Cette année</option>
+                      <option value="custom">Personnalisée</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">Date début</label>
+                    <input type="date" name="start" class="form-control" />
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">Date fin</label>
+                    <input type="date" name="end" class="form-control" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Formats d'export</label>
+                    <div class="d-flex flex-wrap gap-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fmt"
+                          value="PDF"
+                          id="fmtPdf"
+                        />
+                        <label class="form-check-label" for="fmtPdf">PDF</label>
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fmt"
+                          value="Excel"
+                          id="fmtXls"
+                        />
+                        <label class="form-check-label" for="fmtXls"
+                          >Excel</label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fmt"
+                          value="CSV"
+                          id="fmtCsv"
+                        />
+                        <label class="form-check-label" for="fmtCsv">CSV</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="scheduleSwitch"
+                        name="scheduled"
+                      />
+                      <label class="form-check-label" for="scheduleSwitch"
+                        >Programmer ce rapport</label
+                      >
+                    </div>
+                  </div>
+                  <div class="col-md-6 d-none" id="scheduleGroup">
+                    <label class="form-label">Fréquence</label>
+                    <select name="frequency" class="form-select">
+                      <option>Quotidien</option>
+                      <option>Hebdomadaire</option>
+                      <option>Mensuel</option>
+                    </select>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button
+                  class="btn btn-outline-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Annuler
+                </button>
+                <button class="btn btn-dark" id="createReportBtn">
+                  <i class="bi bi-check2 me-2"></i>Générer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <script src="../../Scripts/Rapports.js"></script>
       <!-- Bootstrap JS -->
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </section>

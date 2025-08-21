@@ -1,0 +1,55 @@
+.page-title {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.subtext {
+  color: #6c757d;
+}
+.kpi {
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(23, 26, 31, 0.06);
+  padding: 20px 22px;
+  height: 100%;
+}
+.kpi .label {
+  color: #6c757d;
+  font-weight: 600;
+}
+.kpi .value {
+  font-size: 28px;
+  font-weight: 800;
+}
+.toolbar {
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(23, 26, 31, 0.06);
+}
+.report-card {
+  border: 1px solid #eceff3;
+  border-radius: var(--card-radius);
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 6px 14px rgba(23, 26, 31, 0.04);
+}
+.report-card + .report-card {
+  margin-top: 14px;
+}
+.badge-rounded {
+  border-radius: 999px;
+}
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-title {
+  font-weight: 700;
+}
+.pill-nav .btn {
+  border-radius: 999px;
+}
+.pill-nav .btn.active {
+  background: #111;
+  color: #fff;
+}
